@@ -22,11 +22,12 @@ public class PugNotification {
                 }
             }
         }
-        return singleton;
+        // The singleton only shares the application context. Each call keeps the channel it asks for.
+        return new Contractor(context, channelId).build();
     }
 
     public Load load() {
-        return new Load();
+        return new Load(channelId);
     }
 
     public void cancel(int identifier) {

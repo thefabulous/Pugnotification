@@ -32,8 +32,15 @@ public class Load {
     private @DrawableRes int smallIconId;
     private boolean useSpanForCustomNotification = true;
 
+    private final String channelId;
+
     public Load() {
-        builder = new NotificationCompat.Builder(PugNotification.singleton.context, PugNotification.singleton.channelId);
+        this(PugNotification.singleton.channelId);
+    }
+
+    public Load(String channelId) {
+        this.channelId = channelId;
+        builder = new NotificationCompat.Builder(PugNotification.singleton.context, channelId);
         builder.setContentIntent(PendingIntent.getBroadcast(PugNotification.singleton.context, 0, new Intent(),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     }
@@ -440,7 +447,7 @@ public class Load {
 
     public Progress progress() {
         notificationShallContainAtLeastThoseSmallIconValid();
-        return new Progress(builder, notificationId, tag);
+        return new Progress(builder, notificationId, tag, channelId);
     }
 
     private void notificationShallContainAtLeastThoseSmallIconValid() {
